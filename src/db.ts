@@ -8,7 +8,10 @@ const userSchema = new schema({
 	password: { type: "string", required: true, length: 64 }
 });
 
+const contentSchema = new schema({
+
+});
+
 export const userModel = mongoose.model('users', userSchema);
-export const connectstring = "mongodb+srv://zeyraje:Click%402006@cluster0.2c7m1.mongodb.net/secondBrain";
 
 

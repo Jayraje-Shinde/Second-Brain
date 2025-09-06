@@ -8,6 +8,7 @@ export const userObj = z.object({
 
 })
 
+
 export type user = z.infer<typeof userObj>;
 
 
