@@ -1,6 +1,7 @@
 import express from "express";
 import mongoose from 'mongoose';
-import { signin, signup } from './functions.js'
+import { signin, signup, addContent, getContent } from './functions.js'
+import { auth } from './middlewares.js'
 import dotenv from 'dotenv';
 dotenv.config();
 
@@ -15,9 +16,10 @@ try {
 const app = express();
 app.use(express.json());
 
-//creating user
-app.post('/api/v1/signup', signup);
 
+app.post('/api/v1/signup', signup);
 app.post("/api/v1/signin", signin);
+app.post('/api/v1/content', auth, addContent);
+app.get('/api/v1/content', auth, getContent);
 
 app.listen(process.env.PORT || 3000);

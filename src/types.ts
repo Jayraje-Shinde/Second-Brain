@@ -1,5 +1,7 @@
 
 import { z, type infer } from 'zod';
+import type { Request } from 'express';
+import { type JwtPayload } from 'jsonwebtoken';
 
 export const userObj = z.object({
 	username: z.string().min(3).max(10),
@@ -8,6 +10,13 @@ export const userObj = z.object({
 
 })
 
+export interface AuthenticatedRequest extends Request {
+	userID?: string;
+}
+
+export interface MyJwtPayload extends JwtPayload {
+	userID: string;
+}
 
 export type user = z.infer<typeof userObj>;
 
